@@ -14,13 +14,13 @@
 
 **Purpose**: Project initialization, vendoring libedgetpu, and build system configuration
 
-- [ ] T001 Add libedgetpu as git submodule at vendor/libedgetpu
-- [ ] T002 Create Cargo.toml with dependencies: cxx 1.0, flatbuffers 24.0, thiserror 1.0
-- [ ] T003 [P] Add build dependencies: cc 1.0, cxx-build 1.0 in Cargo.toml
-- [ ] T004 Create build.rs with cxx-build configuration and libedgetpu source compilation
-- [ ] T005 [P] Create src/lib.rs as public API module root
-- [ ] T006 [P] Create shim/shim.h with cxx bridge declarations
-- [ ] T007 Verify build succeeds with empty shim and libedgetpu linkage
+- [X] T001 Add libedgetpu as git submodule at vendor/libedgetpu
+- [X] T002 Create Cargo.toml with dependencies: cxx 1.0, flatbuffers 24.0, thiserror 1.0
+- [X] T003 [P] Add build dependencies: cc 1.0, cxx-build 1.0 in Cargo.toml
+- [X] T004 Create build.rs with cxx-build configuration and libedgetpu source compilation
+- [X] T005 [P] Create src/lib.rs as public API module root
+- [X] T006 [P] Create shim/shim.h with cxx bridge declarations
+- [X] T007 Verify build succeeds with empty shim and libedgetpu linkage
 
 ---
 

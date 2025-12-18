@@ -1,0 +1,32 @@
+[package]
+name = "coral-edge-tpu"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["Coral Rust Rewrite Contributors"]
+description = "Safe Rust FFI bridge to Google Coral Edge TPU C++ driver"
+license = "Apache-2.0"
+repository = "https://github.com/coral-rust-rewrite/coral-rust-rewrite"
+keywords = ["edge-tpu", "coral", "machine-learning", "inference", "ffi"]
+categories = ["hardware-support", "api-bindings"]
+
+[dependencies]
+cxx = "1.0"
+flatbuffers = "24.0"
+thiserror = "1.0"
+
+[build-dependencies]
+cc = "1.0"
+cxx-build = "1.0"
+
+[dev-dependencies]
+# Test dependencies will be added as needed
+
+[lib]
+name = "coral_edge_tpu"
+path = "src/lib.rs"
+
+[[test]]
+name = "integration"
+path = "tests/integration/mod.rs"
+harness = true

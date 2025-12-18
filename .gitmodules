@@ -1,0 +1,3 @@
+[submodule "vendor/libedgetpu"]
+	path = vendor/libedgetpu
+	url = https://github.com/google-coral/libedgetpu
