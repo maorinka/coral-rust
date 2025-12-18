@@ -4,15 +4,23 @@
 //! Coral Edge TPU accelerators using the typestate pattern.
 
 use crate::error::{EdgeTpuError, Result};
+use crate::ffi::DriverShim;
+use cxx::UniquePtr;
 use std::marker::PhantomData;
+use std::sync::{Arc, Mutex};
 
 // Typestate markers (zero-sized types)
 pub struct Uninitialized;
 pub struct Open;
 pub struct Closed;
 
-// Placeholder device struct - will be implemented in Phase 2
+/// Core device handle with typestate pattern
+///
+/// The device progresses through states: Uninitialized → Open → Closed
+/// Each state transition is enforced at compile time.
 pub struct EdgeTpuDevice<State> {
+    pub(crate) inner: Arc<Mutex<UniquePtr<DriverShim>>>,
+    pub(crate) device_path: String,
     _state: PhantomData<State>,
 }
 

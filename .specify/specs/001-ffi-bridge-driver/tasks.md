@@ -30,16 +30,16 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Create src/error.rs with EdgeTpuError enum (DeviceNotFound, AlreadyOpen, UsbError, ModelLoadError, InvalidModel, InferenceError, InvalidBufferSize, DeviceClosed)
-- [ ] T009 [P] Define typestate markers in src/device.rs: Uninitialized, Open, Closed (zero-sized types)
-- [ ] T010 [P] Define ModelHandle struct in src/model.rs: Copy, Clone, PartialEq, Eq, Hash with u64 token field
-- [ ] T011 [P] Define PowerMode enum in src/device.rs: Max, Standard
-- [ ] T012 [P] Define ThermalState struct in src/device.rs with temperature_celsius: f32, is_throttling: bool
-- [ ] T013 Create EdgeTpuDevice<State> generic struct in src/device.rs with Arc<Mutex<UniquePtr<DriverShim>>>, device_path, PhantomData<State>
-- [ ] T014 [P] Create shim/driver_wrapper.h with DriverShim class declaration
-- [ ] T015 Implement DriverShim constructor in shim/shim.cc using darwinn::driver::DriverFactory::CreateDriver
-- [ ] T016 [P] Add cxx bridge in src/ffi.rs declaring all shim functions as extern "C++"
-- [ ] T017 Verify build succeeds with complete FFI infrastructure
+- [X] T008 Create src/error.rs with EdgeTpuError enum (DeviceNotFound, AlreadyOpen, UsbError, ModelLoadError, InvalidModel, InferenceError, InvalidBufferSize, DeviceClosed)
+- [X] T009 [P] Define typestate markers in src/device.rs: Uninitialized, Open, Closed (zero-sized types)
+- [X] T010 [P] Define ModelHandle struct in src/model.rs: Copy, Clone, PartialEq, Eq, Hash with u64 token field
+- [X] T011 [P] Define PowerMode enum in src/device.rs: Max, Standard
+- [X] T012 [P] Define ThermalState struct in src/device.rs with temperature_celsius: f32, is_throttling: bool
+- [X] T013 Create EdgeTpuDevice<State> generic struct in src/device.rs with Arc<Mutex<UniquePtr<DriverShim>>>, device_path, PhantomData<State>
+- [X] T014 [P] Create shim/driver_wrapper.h with DriverShim class declaration
+- [X] T015 Implement DriverShim constructor in shim/shim.cc using darwinn::driver::DriverFactory::CreateDriver
+- [X] T016 [P] Add cxx bridge in src/ffi.rs declaring all shim functions as extern "C++"
+- [X] T017 Verify build succeeds with complete FFI infrastructure
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 

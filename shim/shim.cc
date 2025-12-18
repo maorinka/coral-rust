@@ -2,26 +2,37 @@
 // This file implements the bridge functions declared in shim.h
 
 #include "shim/shim.h"
+#include "shim/driver_wrapper.h"
 #include "coral-edge-tpu/src/ffi.rs.h"
 
 namespace coral {
 namespace shim {
 
-// Placeholder implementation for Phase 1
-// Full implementation will be added in Phase 2
+// DriverShim implementation
+DriverShim::DriverShim()
+    : driver_(nullptr),
+      next_token_(1) {
+    // Driver will be initialized via DriverFactory::CreateDriver
+    // in open_device() call (Phase 3 implementation)
+    // This constructor just sets up the token counter
+}
 
-class DriverShim {
-public:
-    DriverShim() = default;
-    ~DriverShim() = default;
+DriverShim::~DriverShim() {
+    // Cleanup will be implemented in Phase 3
+    // Will call driver_->Close() if driver_ is non-null
+}
 
-    // Prevent copying
-    DriverShim(const DriverShim&) = delete;
-    DriverShim& operator=(const DriverShim&) = delete;
+std::string DriverShim::status_to_string(const void* status) {
+    // Placeholder for absl::Status::ToString() conversion
+    // Will be implemented when libedgetpu is linked
+    return "Status conversion not yet implemented";
+}
 
-private:
-    // Driver instance will be added in Phase 2
-};
+// FFI bridge functions exposed to Rust
+
+std::unique_ptr<DriverShim> new_driver_shim() {
+    return std::make_unique<DriverShim>();
+}
 
 } // namespace shim
 } // namespace coral
