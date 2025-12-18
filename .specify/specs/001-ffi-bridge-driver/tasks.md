@@ -55,12 +55,12 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T018 [P] [US1] Create tests/integration/device_lifecycle.rs with test_enumerate_no_panic
-- [ ] T019 [P] [US1] Add test_enumerate_finds_device in tests/integration/device_lifecycle.rs
-- [ ] T020 [P] [US1] Add test_open_device_led_blinks in tests/integration/device_lifecycle.rs
-- [ ] T021 [P] [US1] Add test_close_device_releases_resources in tests/integration/device_lifecycle.rs
-- [ ] T022 [P] [US1] Add test_open_already_open_fails in tests/integration/device_lifecycle.rs
-- [ ] T023 [P] [US1] Add test_drop_auto_closes in tests/integration/device_lifecycle.rs
+- [X] T018 [P] [US1] Create tests/integration/device_lifecycle.rs with test_enumerate_no_panic
+- [X] T019 [P] [US1] Add test_enumerate_finds_device in tests/integration/device_lifecycle.rs
+- [X] T020 [P] [US1] Add test_open_device_led_blinks in tests/integration/device_lifecycle.rs
+- [X] T021 [P] [US1] Add test_close_device_releases_resources in tests/integration/device_lifecycle.rs
+- [X] T022 [P] [US1] Add test_open_already_open_fails in tests/integration/device_lifecycle.rs
+- [X] T023 [P] [US1] Add test_drop_auto_closes in tests/integration/device_lifecycle.rs
 
 ### Implementation for User Story 1
 
